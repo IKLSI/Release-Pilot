@@ -2,6 +2,7 @@
   "name": "release-pilot",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Publication de versions a.b.c avec Git, sans aucune dépendance",
   "type": "module",
   "bin": {
