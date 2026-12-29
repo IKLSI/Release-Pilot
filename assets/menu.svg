@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="312" viewBox="0 0 640 312" role="img" aria-labelledby="titre">
+  <title id="titre">Menu de Release Pilot : version actuelle 1.4.2, quatre choix dont Fonctionnalité sélectionné, qui donne 1.5.0</title>
+  <rect width="640" height="312" rx="10" fill="#161616"/>
+  <g font-family="'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#e4e4e4" xml:space="preserve">
+    <text x="32" y="48" fill="#8f8f8f">$ release-pilot</text>
+    <text x="32" y="96" font-weight="700" fill="#ffffff">Version actuelle : 1.4.2</text>
+    <text x="272" y="96" fill="#8f8f8f">· 5 commits à publier</text>
+    <text x="52" y="144">Correctif</text>
+    <text x="272" y="144">1.4.3</text>
+    <text x="32" y="170" font-weight="700" fill="#ffd23f">❯</text>
+    <text x="52" y="170" font-weight="700" fill="#ffffff">Fonctionnalité</text>
+    <text x="272" y="170" font-weight="700" fill="#ffffff">1<tspan fill="#ffd23f">.5.0</tspan></text>
+    <text x="52" y="196">Version majeure</text>
+    <text x="272" y="196">2.0.0</text>
+    <text x="52" y="222">Autre version…</text>
+    <text x="32" y="270" fill="#8f8f8f">↑↓ choisir · Entrée valider · Échap annuler</text>
+  </g>
+</svg>

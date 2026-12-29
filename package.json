@@ -1,0 +1,20 @@
+{
+  "name": "release-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publication de versions a.b.c avec Git, sans aucune dépendance",
+  "type": "module",
+  "bin": {
+    "release-pilot": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "menu.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "^24.24.0 || >=26.15.1"
+  }
+}
