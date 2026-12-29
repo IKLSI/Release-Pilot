@@ -247,10 +247,45 @@ for (const tag of ["1.2.3", "v1.2.3"]) {
   });
 }
 
-test("refuse un tag existant", () => {
-  git("tag", "1.2.4");
-  assertFailure(run("patch", "--yes"), /existe déjà/);
-  assert.equal(git("status", "--porcelain"), "");
+for (const tag of ["1.2.4", "v1.2.4"]) {
+  test(`refuse le tag existant ${tag}`, () => {
+    git("tag", tag);
+    assertFailure(
+      run("patch", "--yes"),
+      new RegExp(`Le tag ${RegExp.escape(tag)} existe déjà`),
+    );
+    assert.equal(git("status", "--porcelain"), "");
+    assert.equal(read("package.json"), PACKAGE);
+  });
+}
+
+test("refuse une version inférieure", () => {
+  assertFailure(run("1.1.9", "--yes"), /inférieure à la version actuelle/);
+  assert.equal(read("package.json"), PACKAGE);
+  assert.equal(git("tag"), "");
+});
+
+test("compare les versions numériquement", () => {
+  write("package.json", PACKAGE.replaceAll("1.2.3", "1.9.0"));
+  write("App.cs", CS.replace("1.2.3", "1.9.0"));
+  commitAll();
+  const result = run("1.10.0", "--dry-run");
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("pousse la branche et le tag vers le dépôt distant", () => {
+  const remote = join(root, "distant.git");
+  execFileSync("git", ["init", "--bare", "-b", "main", remote], {
+    stdio: "pipe",
+  });
+  git("config", "remote.origin.url", remote);
+
+  const result = run("patch", "--yes");
+
+  assert.equal(result.status, 0, result.stderr);
+  const head = git("rev-parse", "HEAD");
+  assert.equal(git("--git-dir", remote, "rev-parse", "main"), head);
+  assert.equal(git("--git-dir", remote, "rev-parse", "1.2.4"), head);
 });
 
 test("refuse l'ancien format de version", () => {

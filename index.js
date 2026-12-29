@@ -219,9 +219,13 @@ function ensureCleanDirectory() {
 
 function ensureNewVersion(version, current) {
   if (version === current) throw new Error(`La version est déjà ${version}`);
-  if (git("tag", "--list", version)) {
-    throw new Error(`Le tag ${version} existe déjà`);
+  if (version.localeCompare(current, undefined, { numeric: true }) < 0) {
+    throw new Error(
+      `La version ${version} est inférieure à la version actuelle ${current}`,
+    );
   }
+  const [existingTag] = git("tag", "--list", version, `v${version}`).split("\n");
+  if (existingTag) throw new Error(`Le tag ${existingTag} existe déjà`);
 }
 
 async function chooseVersion(current) {
