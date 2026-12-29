@@ -1,12 +1,15 @@
 {
   "name": "release-pilot",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IKLSI/Release-Pilot.git"
+  },
   "description": "Publication de versions a.b.c avec Git, sans aucune dépendance",
   "type": "module",
   "bin": {
-    "release-pilot": "./index.js"
+    "release-pilot": "index.js"
   },
   "files": [
     "index.js",
