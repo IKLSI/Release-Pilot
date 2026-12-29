@@ -16,12 +16,18 @@
 
 ## Installation
 
-Release Pilot demande Node.js 24 (à partir de 24.24.0) ou 26 (à partir de 26.15.1), et n'est pas encore publié sur npm. Récupérez ce dossier, puis ajoutez un script au `package.json` de votre projet :
+Release Pilot demande Node.js 24 (à partir de 24.24.0) ou 26 (à partir de 26.15.1). Installez-le dans votre projet :
+
+```bash
+npm install -D release-pilot
+```
+
+Puis ajoutez un script à son `package.json` :
 
 ```json
 {
   "scripts": {
-    "release": "node chemin/vers/release-pilot"
+    "release": "release-pilot"
   }
 }
 ```
