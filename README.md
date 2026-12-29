@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/release-pilot"><img alt="Version sur npm" src="https://img.shields.io/npm/v/release-pilot.svg?color=cb3837"></a>
   <img alt="Node.js 24 ou 26" src="https://img.shields.io/badge/Node.js-24%20%7C%2026-5fa04e.svg">
   <img alt="Aucune dépendance" src="https://img.shields.io/badge/d%C3%A9pendances-0-ffd23f.svg">
 </p>
